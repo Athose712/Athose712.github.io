@@ -1,0 +1,56 @@
+# Academic Pages — https://github.com/academicpages/academicpages.github.io
+locale: en-US
+site_theme: default
+title: Xiaoxu Zheng
+title_separator: "·"
+name: Xiaoxu Zheng
+description: "Xiaoxu Zheng studies diffusion MRI and image reconstruction at Zhejiang University and will join Tsinghua University as a PhD student."
+url: "https://athose712.github.io"
+baseurl: ""
+repository: Athose712/Athose712.github.io
+og_image: tracts.webp
+author:
+  name: Xiaoxu Zheng
+  avatar: "https://avatars.githubusercontent.com/u/220106759?v=4"
+  bio: "Biomedical Engineering · Diffusion MRI"
+  bio_zh: "生物医学工程 · 扩散磁共振"
+  location: "Hangzhou, China"
+  employer: "Zhejiang University"
+  email: xiaoxuzheng@zju.edu.cn
+  github: Athose712
+social:
+  name: Xiaoxu Zheng
+  links: ["https://github.com/Athose712"]
+atom_feed:
+  hide: true
+include: ["_pages"]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, node_modules]
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+collections:
+  publications:
+    output: false
+  portfolio:
+    output: false
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+      lang: en
+sass:
+  sass_dir: _sass
+  style: compressed
+timezone: Asia/Shanghai
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+compress_html:
+  clippings: all
+  comments: ["<!-- ", " -->"]
+  ignore:
+    envs: development

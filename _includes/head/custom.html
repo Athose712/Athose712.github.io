@@ -1,0 +1,12 @@
+<link rel="icon" href="{{ base_path }}/images/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ base_path }}/assets/css/profile.css">
+{% if page.alternate %}
+<link rel="alternate" hreflang="{{ page.lang }}" href="{{ base_path }}{{ page.url }}">
+<link rel="alternate" hreflang="{% if page.lang == 'zh' %}en{% else %}zh{% endif %}" href="{{ base_path }}{{ page.alternate }}">
+{% endif %}
+<script>
+  try {
+    if ((localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark")
+      document.documentElement.dataset.theme = "dark";
+  } catch (e) {}
+</script>

@@ -1,0 +1,32 @@
+{% include base_path %}
+{% assign prefix = '' %}
+{% if page.lang == 'zh' %}{% assign prefix = '/zh' %}{% endif %}
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="{% if prefix == '' %}Main{% else %}主导航{% endif %}">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg persist">
+            <a href="{{ base_path }}{{ prefix }}/"><img src="{{ base_path }}/images/mark.svg" alt="" width="35" height="32">{{ site.title }}</a>
+          </li>
+          {% for link in site.data.navigation.main %}
+            {% assign target = prefix | append: link.url %}
+            <li class="masthead__menu-item section-link{% if page.url == target %} selected{% endif %}">
+              <a href="{{ base_path }}{{ target }}"{% if page.url == target %} aria-current="page"{% endif %}>{% if page.lang == 'zh' %}{{ link.zh }}{% else %}{{ link.title }}{% endif %}</a>
+            </li>
+          {% endfor %}
+          {% if page.alternate %}
+          <li class="masthead__menu-item language">
+            <a href="{{ base_path }}{{ page.alternate }}">{% if page.lang == 'zh' %}English{% else %}中文{% endif %}</a>
+          </li>
+          {% endif %}
+          <li id="theme-toggle" class="masthead__menu-item persist tail">
+            <button type="button" aria-label="{% if page.lang == 'zh' %}切换深色模式{% else %}Toggle dark mode{% endif %}" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

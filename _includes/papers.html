@@ -1,0 +1,9 @@
+{% assign prefix = "" %}{% if page.lang == "zh" %}{% assign prefix = "/zh" %}{% endif %}
+{% assign papers = site.publications | sort: 'position' %}
+{% for paper in papers %}
+<section class="paper" id="{{ paper.key }}">
+  <div class="meta">{{ paper.status[page.lang] }}{% if paper.role[page.lang] != "" %} · {{ paper.role[page.lang] }}{% endif %}</div>
+  <h3>{{ paper.heading[page.lang] }}</h3>
+  <p><strong>{{ paper.outlet[page.lang] }}</strong> · <a href="{{ site.baseurl }}{{ prefix }}/research/#{{ paper.project }}">{% if page.lang == 'zh' %}相关研究{% else %}Related project{% endif %} →</a></p>
+</section>
+{% endfor %}

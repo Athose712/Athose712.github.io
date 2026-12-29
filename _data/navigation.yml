@@ -1,0 +1,10 @@
+main:
+  - title: Research
+    zh: 研究项目
+    url: /research/
+  - title: Publications
+    zh: 学术成果
+    url: /publications/
+  - title: CV
+    zh: 个人简历
+    url: /cv/

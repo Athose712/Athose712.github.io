@@ -1,0 +1,16 @@
+{% assign prefix = "" %}{% if page.lang == "zh" %}{% assign prefix = "/zh" %}{% endif %}
+{% assign projects = site.portfolio | sort: 'position' %}
+{% for project in projects %}
+<div class="study" id="{{ project.key }}">
+  <img src="{{ site.baseurl }}/images/{{ project.key }}.svg" alt="{{ project.alt[page.lang] }}" width="360" height="170">
+  <div>
+    <div class="meta">{{ project.role[page.lang] }} · {{ project.period[page.lang] }}</div>
+    <h3>{% if include.compact %}<a href="{{ site.baseurl }}{{ prefix }}/research/#{{ project.key }}">{% endif %}{{ project.heading[page.lang] }}{% if include.compact %}</a>{% endif %}</h3>
+    <p>{{ project.summary[page.lang] }}</p>
+    {% unless include.compact %}
+    <p>{{ project.method[page.lang] }}</p>
+    <a class="related" href="{{ site.baseurl }}{{ prefix }}/publications/#{{ project.key }}">{% if page.lang == 'zh' %}相关成果{% else %}Related work{% endif %} →</a>
+    {% endunless %}
+  </div>
+</div>
+{% endfor %}
